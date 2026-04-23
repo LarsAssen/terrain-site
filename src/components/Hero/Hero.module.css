@@ -1,0 +1,155 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: var(--dusk);
+  background-image: url('/lars-graded.jpg');
+  background-size: cover;
+  background-position: center 20%;
+  transform-origin: center;
+  transition: transform 0.1s linear;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(27, 45, 66, 0.96) 0%,
+      rgba(27, 45, 66, 0.82) 35%,
+      rgba(27, 45, 66, 0.28) 65%,
+      rgba(27, 45, 66, 0.08) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(27, 45, 66, 0.55) 0%,
+      transparent 40%
+    );
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 0 0 0 clamp(40px, 8vw, 120px);
+  max-width: 680px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  animation: heroPill 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+.pillLabel {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(216, 148, 104, 0.65);
+}
+.pillDot {
+  width: 5px; height: 5px;
+  background: var(--ember);
+  border-radius: 50%;
+  animation: dotPulse 2.5s ease-in-out 1.8s infinite;
+}
+
+.emberLine {
+  width: 80px;
+  height: 4px;
+  background: var(--ember);
+  margin-bottom: 22px;
+  animation: heroLine 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+.headline {
+  font-family: var(--ff-serif);
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--linen);
+  text-wrap: pretty;
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+  margin-bottom: 26px;
+}
+.headline em { font-style: italic; color: var(--dawn); }
+
+.sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(230, 221, 208, 0.6);
+  max-width: 420px;
+  margin-bottom: 48px;
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+}
+
+.ctas {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 36px;
+  left: clamp(40px, 8vw, 120px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: heroFadeUp 0.6s ease 1.6s both;
+}
+.scrollLine {
+  width: 40px; height: 1px;
+  background: rgba(230, 221, 208, 0.18);
+}
+.scrollArrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  animation: scrollBob 2.4s ease-in-out 2s infinite;
+}
+.scrollArrow span:nth-child(1) {
+  display: block;
+  width: 1px;
+  height: 12px;
+  background: rgba(230, 221, 208, 0.25);
+}
+.scrollArrow span:nth-child(2) {
+  display: block;
+  width: 6px; height: 6px;
+  background: transparent;
+  border-right: 1px solid rgba(230, 221, 208, 0.25);
+  border-bottom: 1px solid rgba(230, 221, 208, 0.25);
+  transform: rotate(45deg);
+  margin-top: -4px;
+}
+.scrollLabel {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(230, 221, 208, 0.25);
+}
+
+.corner {
+  position: absolute;
+  bottom: 36px; right: 56px;
+  z-index: 2;
+  animation: fadeIn 0.6s ease 1.8s both;
+}

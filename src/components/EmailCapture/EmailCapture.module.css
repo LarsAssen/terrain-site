@@ -1,0 +1,172 @@
+.section {
+  background: var(--midnight);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+
+.left {
+  background: var(--canopy);
+  padding: 88px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg, transparent, transparent 18px,
+    rgba(255, 255, 255, 0.025) 18px, rgba(255, 255, 255, 0.025) 19px
+  );
+}
+
+.leftContent { position: relative; z-index: 1; }
+
+.eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(230, 221, 208, 0.5);
+  margin-bottom: 20px;
+}
+
+.divider {
+  width: 80px;
+  height: 4px;
+  background: rgba(230, 221, 208, 0.25);
+  margin-bottom: 24px;
+}
+
+.headline {
+  font-family: var(--ff-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  color: var(--linen);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
+.body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(230, 221, 208, 0.6);
+  max-width: 340px;
+  margin-bottom: 28px;
+}
+
+.promise {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.promiseDot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--dawn);
+  flex-shrink: 0;
+}
+.promise span {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(230, 221, 208, 0.4);
+}
+
+.issueCount {
+  font-family: var(--ff-serif);
+  font-size: 56px;
+  font-weight: 500;
+  color: rgba(230, 221, 208, 0.06);
+  position: absolute;
+  bottom: 40px; right: 64px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.right {
+  padding: 88px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.formLabel {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(230, 221, 208, 0.4);
+  margin-bottom: 8px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--linen);
+  font-family: var(--ff-sans);
+  font-size: 15px;
+  padding: 15px 20px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  width: 100%;
+}
+.input::placeholder { color: rgba(230, 221, 208, 0.25); }
+.input:focus {
+  border-color: rgba(216, 148, 104, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.submit {
+  background: var(--ember);
+  color: var(--linen);
+  border: none;
+  font-family: var(--ff-sans);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 16px 32px;
+  cursor: pointer;
+  transition: background 0.2s;
+  align-self: flex-start;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+.submit:hover { background: #a04f24; }
+.submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.submit:hover::after {
+  opacity: 1;
+  animation: shimmer 0.8s ease;
+}
+
+.finePrint {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(230, 221, 208, 0.2);
+  margin-top: 16px;
+}
+.finePrint.success { color: var(--dawn); }

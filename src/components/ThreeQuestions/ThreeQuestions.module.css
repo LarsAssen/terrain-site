@@ -1,0 +1,47 @@
+.section {
+  background: var(--linen);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.item {
+  padding: 72px 56px;
+  border-right: 1px solid rgba(27, 45, 66, 0.07);
+  position: relative;
+  overflow: hidden;
+}
+.item:last-child { border-right: none; }
+.item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 56px;
+  width: 0; height: 2px;
+  background: var(--ember);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.item:global(.visible)::before { width: 40px; }
+
+.num {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 22px;
+  margin-top: 8px;
+}
+.question {
+  font-family: var(--ff-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--midnight);
+  margin-bottom: 16px;
+}
+.answer {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--dusk);
+  opacity: 0.85;
+}
+.answer strong { font-weight: 500; color: var(--midnight); }

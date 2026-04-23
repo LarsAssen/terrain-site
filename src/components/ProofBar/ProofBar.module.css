@@ -1,0 +1,38 @@
+.section {
+  background: var(--midnight);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+  padding: 52px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+.stat:last-child { border-right: none; }
+
+.number {
+  font-family: var(--ff-serif);
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--linen);
+  line-height: 1;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.number em {
+  color: var(--dawn);
+  font-style: normal;
+  font-size: 22px;
+}
+.count { display: inline-block; }
+
+.label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(230, 221, 208, 0.35);
+}
