@@ -11,6 +11,7 @@ interface Resource {
   desc: string;
   price: string;
   action: string;
+  url: string;
   tags: string[];
 }
 
@@ -23,6 +24,7 @@ const resources: Resource[] = [
     desc: 'An 8-week aerobic base protocol built around a 40-hour work week. No 2-hour morning runs required.',
     price: 'Free download',
     action: 'Get it',
+    url: '/resources/base-building-desk-athletes.pdf', // TODO: upload PDF to /public/resources/
     tags: ['free', 'training'],
   },
   {
@@ -33,6 +35,7 @@ const resources: Resource[] = [
     desc: '20 weeks. Three days of running, two strength sessions. Designed for people with day jobs and a first ultra on the calendar.',
     price: '$49',
     action: 'Buy now',
+    url: 'GUMROAD_50K_PLAN_URL', // TODO: replace with Gumroad/Lemon Squeezy product URL
     tags: ['paid', 'training'],
   },
   {
@@ -43,6 +46,7 @@ const resources: Resource[] = [
     desc: 'A one-page framework for figuring out where your recovery is leaking. Sleep, stress, fueling, movement quality.',
     price: 'Free download',
     action: 'Get it',
+    url: '/resources/recovery-audit.pdf', // TODO: upload PDF to /public/resources/
     tags: ['free', 'recovery'],
   },
   {
@@ -53,6 +57,7 @@ const resources: Resource[] = [
     desc: 'The first half of the exact plan I\'m running right now. Updated as I go. Includes commentary on what I\'d do differently.',
     price: '$79',
     action: 'Buy now',
+    url: 'GUMROAD_100MILE_PLAN_URL', // TODO: replace with Gumroad/Lemon Squeezy product URL
     tags: ['paid', 'training'],
   },
   {
@@ -63,6 +68,7 @@ const resources: Resource[] = [
     desc: 'Books, papers, and long reads that have shifted how I train and coach. Updated twice a year.',
     price: 'Free',
     action: 'View list',
+    url: 'READING_LIST_URL', // TODO: replace with Notion page / Google Doc URL
     tags: ['free'],
   },
   {
@@ -73,6 +79,7 @@ const resources: Resource[] = [
     desc: '20 minutes of movement before the laptop opens. The exact sequence I\'ve used every day for two years.',
     price: 'Pay what\'s fair',
     action: 'Get it',
+    url: 'GUMROAD_MOVEMENT_PRIMER_URL', // TODO: replace with Gumroad/Lemon Squeezy product URL
     tags: ['paid', 'recovery'],
   },
 ];
@@ -143,7 +150,14 @@ export default function Resources() {
               <p className={styles.desc}>{r.desc}</p>
               <div className={styles.footer}>
                 <span className={styles.price}>{r.price}</span>
-                <span className={styles.action}>{r.action}</span>
+                <a
+                  className={styles.action}
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {r.action}
+                </a>
               </div>
             </div>
           );

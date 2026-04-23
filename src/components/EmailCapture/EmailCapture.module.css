@@ -161,6 +161,20 @@
   animation: shimmer 0.8s ease;
 }
 
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorText {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c0392b;
+  margin-bottom: 8px;
+}
+
 .finePrint {
   font-family: var(--ff-mono);
   font-size: 9px;
@@ -170,3 +184,12 @@
   margin-top: 16px;
 }
 .finePrint.success { color: var(--dawn); }
+
+.archiveLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.archiveLink:hover { opacity: 1; }
