@@ -6,24 +6,20 @@ const offers = [
     title: 'Work With Me',
     desc: 'A six-month engagement. We build your training, nutrition, and recovery around your actual life — not an idealized version of it. Limited spots.',
     action: 'Apply for a spot',
+    href: 'COACHING_FORM_URL', // TODO: replace with Typeform/Google Form URL
   },
   {
     pill: 'Newsletter / Free',
     title: 'The Long Run',
     desc: 'About endurance, attention, and what it takes to show up over years. Honest. Specific. No hacks. Every two weeks.',
     action: 'Read and subscribe',
-  },
-  {
-    pill: 'Training Log / Public',
-    title: '100-Mile Build',
-    desc: 'My training log for the 100-mile attempt. Raw weekly entries — what worked, what didn\'t. No polish.',
-    action: 'Follow the journey',
+    href: '#newsletter',
   },
 ];
 
 export default function Offers() {
   return (
-    <section className={styles.section} id="writing">
+    <section className={styles.section} id="coaching">
       <div className={styles.header}>
         <div
           className="ember-line reveal from-left"
@@ -45,7 +41,7 @@ export default function Offers() {
           className={`${styles.sub} reveal from-up`}
           style={{ transitionDelay: '0.15s' }}
         >
-          Three ways in. Pick the one that fits where you are right now.
+          Two ways in. Pick the one that fits where you are right now.
         </p>
       </div>
 
@@ -60,7 +56,13 @@ export default function Offers() {
             <div className={styles.pill}>{offer.pill}</div>
             <h3 className={styles.title}>{offer.title}</h3>
             <p className={styles.desc}>{offer.desc}</p>
-            <span className={styles.action}>{offer.action}</span>
+            <a
+              className={styles.action}
+              href={offer.href}
+              {...(offer.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              {offer.action}
+            </a>
           </div>
         ))}
       </div>

@@ -1,16 +1,34 @@
 import { useState } from 'react';
 import styles from './EmailCapture.module.css';
 
+const ARCHIVE_URL = 'BEEHIIV_ARCHIVE_URL'; // TODO: replace with your Beehiiv archive URL
+
 export default function EmailCapture() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setEmail('');
-    setName('');
+    setLoading(true);
+    setError('');
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email }),
+      });
+      if (!res.ok) throw new Error('Subscribe failed');
+      setSubmitted(true);
+      setEmail('');
+      setName('');
+    } catch {
+      setError('Something went wrong — try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -53,14 +71,15 @@ export default function EmailCapture() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <button className={styles.submit} type="submit">
-            Join the list →
+          <button className={styles.submit} type="submit" disabled={loading}>
+            {loading ? 'Joining…' : 'Join the list →'}
           </button>
         </form>
+        {error && <div className={styles.errorText}>{error}</div>}
         <div className={`${styles.finePrint}${submitted ? ` ${styles.success}` : ''}`}>
           {submitted
             ? "You're in. First issue lands next week."
-            : '28 issues in. Read the archive before you subscribe.'}
+            : <>28 issues in. <a className={styles.archiveLink} href={ARCHIVE_URL} target="_blank" rel="noopener noreferrer">Read the archive</a> before you subscribe.</>}
         </div>
       </div>
     </section>
